@@ -208,7 +208,7 @@
 
     <h2>Parent link</h2>
     <label for="baseUrl">Where the eye-check page is hosted</label>
-    <input id="baseUrl" placeholder="https://check.provieweyecare.com">
+    <input id="baseUrl" placeholder="https://minisanta.github.io/proview-eyecheck">
     <label for="linkName">Name to show the parent</label>
     <input id="linkName" placeholder="Aisyah">
     <button class="primary" id="linkBtn" style="margin-top:10px">Copy parent link</button>
@@ -294,6 +294,13 @@
   'use strict';
 
   var KEY = 'proview.myopiachart.v1';
+
+  // ---- CHANGE THIS ONE LINE when the site moves to its own domain ----------
+  // Where the public eye-check page lives. Parent links are built against it.
+  // When check.provieweyecare.com goes live, swap it here — links already sent
+  // keep working, since the chart data rides in the URL fragment.
+  var DEFAULT_BASE = 'https://minisanta.github.io/proview-eyecheck';
+  // -------------------------------------------------------------------------
   var state = { name:'', dob:'', file:'', visits:[], showRef:false, refOnset:7, refRate:-0.5, blank:false, baseUrl:'', linkName:'' };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -587,8 +594,10 @@
   }
 
   function buildLink() {
-    var base = ($('baseUrl').value || '').trim().replace(/[#?].*$/, '').replace(/\/+$/, '');
-    if (!base) { alert('Enter the address where the eye-check page is hosted.'); return null; }
+    // Fall back to the default rather than refusing — if someone clears the
+    // field mid-consultation, the link should still be correct.
+    var base = ($('baseUrl').value || '').trim().replace(/[#?].*$/, '').replace(/\/+$/, '')
+               || DEFAULT_BASE.replace(/\/+$/, '');
     if (!state.dob) { alert('Enter the date of birth first — the chart is plotted against age.'); return null; }
 
     var visits = state.visits.map(function (v) {
@@ -637,7 +646,10 @@
   $('showRef').checked = !!state.showRef;
   $('refOnset').value = state.refOnset;
   $('refRate').value = state.refRate;
-  $('baseUrl').value = state.baseUrl || '';
+  // Pre-filled rather than left as a placeholder — staff should never have to
+  // know the URL, and an empty field silently blocks "Copy parent link".
+  state.baseUrl = state.baseUrl || DEFAULT_BASE;
+  $('baseUrl').value = state.baseUrl;
   $('linkName').value = state.linkName || '';
   $('linkName').placeholder = guessDisplayName(state.name);
   state.blank = false;
