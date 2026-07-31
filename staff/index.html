@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proview Eyecare — Myopia Growth Chart</title>
+<!-- Staff tool: hosted so phones can reach it, but kept out of search results. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Lets staff "Add to Home Screen" and have it open like an app. -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Growth Chart">
+<meta name="theme-color" content="#1f6feb">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #eef1f5; color: #1a2430;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+
+  .panel { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.10); }
+  h1 { font-size: 19px; margin: 0 0 4px; }
+  .sub { font-size: 13px; color: #5d6b7a; margin: 0 0 18px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #5d6b7a; margin: 22px 0 10px; }
+  h2:first-of-type { margin-top: 0; }
+
+  label { display: block; font-size: 12px; font-weight: 600; color: #46535f; margin: 10px 0 4px; }
+  input, select {
+    width: 100%; padding: 8px 10px; font: inherit; font-size: 14px;
+    border: 1px solid #c8d1da; border-radius: 6px; background: #fff;
+  }
+  input:focus, select:focus { outline: 2px solid #1f6feb; outline-offset: -1px; border-color: #1f6feb; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+
+  button {
+    font: inherit; font-weight: 600; padding: 9px 14px; border-radius: 6px;
+    border: 1px solid transparent; cursor: pointer;
+  }
+  .primary { background: #1f6feb; color: #fff; width: 100%; margin-top: 14px; }
+  .primary:hover { background: #1a5fd0; }
+  .ghost { background: #fff; border-color: #c8d1da; color: #46535f; }
+  .ghost:hover { background: #f3f6f9; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-row button { flex: 1; }
+
+  .visit-list { margin-top: 10px; font-size: 13px; }
+  .visit {
+    display: flex; align-items: center; gap: 8px; padding: 7px 9px;
+    border: 1px solid #e2e8ef; border-radius: 6px; margin-bottom: 6px; background: #f8fafc;
+  }
+  .visit span { flex: 1; }
+  .visit button { padding: 2px 8px; font-size: 12px; background: none; border: none; color: #b4232a; cursor: pointer; }
+  .empty { color: #8a97a4; font-size: 13px; font-style: italic; padding: 8px 0; }
+
+  .note { font-size: 12px; color: #6b7885; background: #f4f7fa; border-left: 3px solid #b8c4d0; padding: 9px 11px; border-radius: 0 5px 5px 0; margin-top: 14px; }
+
+  /* Shown when the tool reopens holding the previous patient's details.
+     The counter PC is shared, so this must never be easy to miss. */
+  .resume {
+    display: none; align-items: center; gap: 10px; margin: 0 0 16px;
+    background: #fff5e6; border: 1px solid #e0a44a; border-radius: 7px; padding: 10px 12px;
+  }
+  .resume.on { display: flex; }
+  .resume .r-txt { flex: 1; font-size: 12px; line-height: 1.4; color: #6b4a12; }
+  .resume .r-txt b { display: block; font-size: 13px; color: #3d2a06; }
+  .resume button {
+    flex: none; padding: 7px 11px; font-size: 12px; background: #b4232a;
+    color: #fff; border-radius: 6px; border: none;
+  }
+  .resume button:hover { background: #971d23; }
+
+  /* ---------- The printable card ---------- */
+  .cardframe { min-width: 0; }
+  .card {
+    background: #fff; width: 148mm; min-height: 210mm; padding: 11mm 10mm;
+    margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.13);
+    display: flex; flex-direction: column; color: #16202b;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #16202b; padding-bottom: 6px; }
+  .brand { font-size: 15px; font-weight: 800; letter-spacing: .02em; }
+  .brand small { display: block; font-size: 8.5px; font-weight: 500; letter-spacing: .04em; color: #5d6b7a; text-transform: uppercase; }
+  .card-head .t { text-align: right; font-size: 10px; color: #46535f; line-height: 1.35; }
+  .card-head .t b { font-size: 12px; color: #16202b; }
+
+  .who { display: flex; gap: 16px; margin: 5px 0 2px; font-size: 11px; }
+  .who div { flex: 1; }
+  .who .lab { font-size: 8px; text-transform: uppercase; letter-spacing: .05em; color: #7a8794; }
+  .who .val { font-weight: 700; font-size: 12px; border-bottom: 1px dotted #b8c4d0; min-height: 15px; }
+
+  .chart-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #46535f; margin: 5px 0 1px; }
+  .chartbox { width: 100%; }
+  svg.chart { width: 100%; height: auto; display: block; }
+
+  .legend { display: flex; gap: 12px; font-size: 8.5px; color: #46535f; margin-top: 2px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 3px; }
+
+  table.data { width: 100%; border-collapse: collapse; font-size: 8.5px; margin-top: 5px; }
+  table.data th { background: #eef2f6; font-weight: 700; text-align: left; padding: 2px 4px; border: 1px solid #d6dee6; font-size: 7.5px; text-transform: uppercase; letter-spacing: .03em; }
+  table.data td { padding: 2px 4px; border: 1px solid #d6dee6; height: 11px; }
+
+  .edu { margin-top: auto; padding-top: 6px; font-size: 8.2px; line-height: 1.34; color: #38434f; }
+  .edu h4 { font-size: 8.6px; margin: 0 0 2px; text-transform: uppercase; letter-spacing: .05em; color: #16202b; }
+  .edu ul { margin: 0 0 4px; padding-left: 12px; }
+  .edu li { margin-bottom: 1px; }
+  .card-foot { border-top: 1px solid #16202b; margin-top: 5px; padding-top: 4px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 8px; }
+  .card-foot .next { border: 1px solid #16202b; border-radius: 3px; padding: 3px 7px; font-size: 8px; }
+  .card-foot .next b { display: block; font-size: 10px; margin-top: 1px; }
+  .disclaim { font-size: 7px; color: #7a8794; margin-top: 5px; line-height: 1.35; }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    .wrap { gap: 16px; }
+    .panel { padding: 16px; }
+    /* 16px minimum stops iOS zooming the page in on focus */
+    input, select { font-size: 16px; padding: 10px 11px; }
+    .row-4 { grid-template-columns: 1fr 1fr; }
+    button { padding: 12px 14px; }
+    .btn-row { flex-wrap: wrap; }
+    h2 { margin: 20px 0 8px; }
+    .card { box-shadow: 0 1px 6px rgba(0,0,0,.12); }
+    .preview-label { display: block; }
+  }
+  .preview-label {
+    display: none; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: #7a8794; font-weight: 700; margin: 0 0 8px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { display: block; max-width: none; gap: 0; }
+    .panel, .screen-only, .preview-label { display: none !important; }
+    .cardframe { min-width: 0; }
+    /* zoom is set inline by fitCard() for the on-screen phone preview —
+       it must never follow the card onto paper */
+    .card {
+      box-shadow: none; width: auto; min-height: auto; padding: 6mm; margin: 0;
+      zoom: 1 !important; page-break-inside: avoid;
+    }
+    @page { size: A5 portrait; margin: 4mm; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ CONTROLS (never printed) ============ -->
+  <div class="panel screen-only">
+    <h1>Myopia Growth Chart</h1>
+    <p class="sub">Fill in, then print on A5 card. Data is saved in this browser only.</p>
+
+    <div class="resume" id="resumeBar">
+      <div class="r-txt">
+        <b id="resumeName"></b>
+        Still open from the last session. Start a new patient before entering anyone else.
+      </div>
+      <button id="resumeNew">New patient</button>
+    </div>
+
+    <h2>Patient</h2>
+    <label for="pname">Child's name</label>
+    <input id="pname" placeholder="e.g. Nur Aisyah binti Rahman">
+    <div class="row">
+      <div><label for="pdob">Date of birth</label><input id="pdob" type="date"></div>
+      <div><label for="pfile">File / IC no.</label><input id="pfile" placeholder="optional"></div>
+    </div>
+
+    <h2>Add a visit</h2>
+    <label for="vdate">Visit date</label>
+    <input id="vdate" type="date">
+    <div class="row-4">
+      <div><label for="rsph">R sph</label><input id="rsph" type="number" step="0.25" placeholder="-2.00"></div>
+      <div><label for="rcyl">R cyl</label><input id="rcyl" type="number" step="0.25" placeholder="-0.50"></div>
+      <div><label for="lsph">L sph</label><input id="lsph" type="number" step="0.25" placeholder="-2.25"></div>
+      <div><label for="lcyl">L cyl</label><input id="lcyl" type="number" step="0.25" placeholder="-0.50"></div>
+    </div>
+    <div class="row">
+      <div><label for="ral">R axial (mm)</label><input id="ral" type="number" step="0.01" placeholder="optional"></div>
+      <div><label for="lal">L axial (mm)</label><input id="lal" type="number" step="0.01" placeholder="optional"></div>
+    </div>
+    <button class="primary" id="addVisit">Add visit</button>
+
+    <div class="visit-list" id="visitList"></div>
+
+    <h2>Reference band</h2>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:600;">
+      <input type="checkbox" id="showRef" style="width:auto;margin:0;"> Show typical untreated progression
+    </label>
+    <div class="row">
+      <div><label for="refOnset">Onset age</label><input id="refOnset" type="number" step="0.5" value="7"></div>
+      <div><label for="refRate">D per year</label><input id="refRate" type="number" step="0.05" value="-0.50"></div>
+    </div>
+    <div class="note">
+      <b>Set this with your optometrist before printing.</b> Progression rates vary by age of onset,
+      ethnicity and study. The defaults here are placeholders, not a clinical standard.
+    </div>
+
+    <h2>Output</h2>
+    <div class="btn-row">
+      <button class="ghost" id="blankBtn">Blank chart</button>
+      <button class="ghost" id="clearBtn">Clear all</button>
+    </div>
+    <button class="primary" id="printBtn">Print card (A5)</button>
+
+    <h2>Parent link</h2>
+    <label for="baseUrl">Where the eye-check page is hosted</label>
+    <input id="baseUrl" placeholder="https://check.provieweyecare.com">
+    <label for="linkName">Name to show the parent</label>
+    <input id="linkName" placeholder="Aisyah">
+    <button class="primary" id="linkBtn" style="margin-top:10px">Copy parent link</button>
+    <p id="linkOut" style="font-size:12px;color:#5d6b7a;margin:8px 0 0;word-break:break-all"></p>
+    <div class="note">
+      WhatsApp this link to the parent and they see the same chart on their phone.
+      The visit data travels <b>inside the link itself</b> — nothing is stored on any
+      server, so there's no database of children's health data to secure or disclose.
+    </div>
+
+    <div class="note">
+      A record of prescription over time — not a diagnostic tool. Use “manage” and
+      “slow progression” in all patient-facing wording, never “cure” or “treat”.
+    </div>
+  </div>
+
+  <!-- ============ THE CARD (this is what prints) ============ -->
+  <div class="cardframe" id="cardframe">
+  <p class="preview-label">Card preview</p>
+  <div class="card" id="card">
+    <div class="card-head">
+      <div class="brand">PROVIEW EYECARE<small>Optometrist · Sri Permaisuri · since 2007</small></div>
+      <div class="t"><b>Eye Growth Chart</b><br>Carta Pertumbuhan Mata<br>眼睛成长记录</div>
+    </div>
+
+    <div class="who">
+      <div><div class="lab">Name / Nama</div><div class="val" id="oName">&nbsp;</div></div>
+      <div style="flex:0 0 26mm"><div class="lab">D.O.B.</div><div class="val" id="oDob">&nbsp;</div></div>
+      <div style="flex:0 0 22mm"><div class="lab">File no.</div><div class="val" id="oFile">&nbsp;</div></div>
+    </div>
+
+    <div class="chart-title">Spherical equivalent by age</div>
+    <!-- plain block wrapper: as a direct flex child the SVG resolves to its
+         viewBox height instead of scaling to the ratio -->
+    <div class="chartbox"><svg class="chart" id="svg" viewBox="0 0 560 285" role="img" aria-label="Myopia progression chart"></svg></div>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>Right eye</span>
+      <span><i style="background:#c2410c"></i>Left eye</span>
+      <span><i style="background:#9aa7b4"></i>Typical untreated</span>
+      <span><i style="background:#dcefdc"></i>Low</span>
+      <span><i style="background:#fdf0d5"></i>Moderate</span>
+      <span><i style="background:#fbdcda"></i>High myopia</span>
+    </div>
+
+    <table class="data">
+      <thead><tr><th style="width:19%">Date</th><th style="width:9%">Age</th><th>R sph/cyl</th><th>L sph/cyl</th><th style="width:11%">R axial</th><th style="width:11%">L axial</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="edu">
+      <h4>Why we track this</h4>
+      <p style="margin:0 0 4px">Short-sightedness usually increases through the school years. Tracking it
+      shows whether your child is moving faster than expected. Beyond thicker lenses, high myopia raises
+      the lifetime risk of retinal detachment, glaucoma and macular problems — which is why slowing it matters.</p>
+      <h4>What helps</h4>
+      <ul>
+        <li><b>Two hours outdoors daily</b> — the best-evidenced protection there is, and it's free.</li>
+        <li><b>20-20-20:</b> every 20 minutes of near work, look 20 feet away for 20 seconds.</li>
+        <li><b>Clinical options</b> where progression is fast: myopia control lenses and Ortho-K.
+            Ask whether your child is suitable.</li>
+      </ul>
+    </div>
+
+    <div class="card-foot">
+      <div>
+        <b>Proview Eyecare</b><br>
+        Tingkat 1, 18 Jalan Sri Permaisuri 9<br>
+        Bandar Sri Permaisuri, 56000 Kuala Lumpur<br>
+        03-9172 7931 · wa.me/60391727931
+      </div>
+      <div class="next">Next review<b id="oNext">______________</b></div>
+    </div>
+    <div class="disclaim">
+      A record of your child's prescription over time, not a diagnosis. Measurements are taken at the
+      dates shown; values between visits are indicative only. Please bring this card to every appointment.
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'proview.myopiachart.v1';
+  var state = { name:'', dob:'', file:'', visits:[], showRef:false, refOnset:7, refRate:-0.5, blank:false, baseUrl:'', linkName:'' };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- persistence -------------------------------------------------------
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch (e) {}
+  }
+
+  // ---- helpers -----------------------------------------------------------
+  function se(sph, cyl) {                    // spherical equivalent
+    return (Number(sph) || 0) + (Number(cyl) || 0) / 2;
+  }
+  function ageAt(dob, when) {
+    if (!dob || !when) return null;
+    var a = new Date(dob), b = new Date(when);
+    if (isNaN(a) || isNaN(b)) return null;
+    return (b - a) / (365.25 * 24 * 3600 * 1000);
+  }
+  function fmtD(v) {
+    if (v === null || v === undefined || v === '' || isNaN(v)) return '';
+    var n = Number(v);
+    return (n > 0 ? '+' : '') + n.toFixed(2);
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    var p = d.split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
+  }
+
+  // ---- chart geometry ----------------------------------------------------
+  // H is tuned so the whole card lands on one A5 page — see PRINT_ROWS below.
+  var W = 560, H = 285, M = { t: 12, r: 14, b: 30, l: 40 };
+  var PW = W - M.l - M.r, PH = H - M.t - M.b;
+  var AGE0 = 5, AGE1 = 18, D_MAX = -8;      // y runs 0.00 (bottom) to -8.00 (top)
+
+  function X(age) { return M.l + (Math.min(Math.max(age, AGE0), AGE1) - AGE0) / (AGE1 - AGE0) * PW; }
+  function Y(d)   { return M.t + PH - (Math.min(Math.max(d, D_MAX), 0) / D_MAX) * PH; }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+
+  function drawChart() {
+    var p = [];
+
+    // severity bands
+    p.push('<rect x="'+M.l+'" y="'+Y(-3)+'" width="'+PW+'" height="'+(Y(0)-Y(-3))+'" fill="#dcefdc"/>');
+    p.push('<rect x="'+M.l+'" y="'+Y(-6)+'" width="'+PW+'" height="'+(Y(-3)-Y(-6))+'" fill="#fdf0d5"/>');
+    p.push('<rect x="'+M.l+'" y="'+Y(-8)+'" width="'+PW+'" height="'+(Y(-6)-Y(-8))+'" fill="#fbdcda"/>');
+
+    // horizontal gridlines + y labels
+    for (var d = 0; d >= -8; d -= 1) {
+      var y = Y(d);
+      p.push('<line x1="'+M.l+'" y1="'+y+'" x2="'+(M.l+PW)+'" y2="'+y+'" stroke="#ffffff" stroke-width="1" opacity="0.85"/>');
+      p.push('<text x="'+(M.l-6)+'" y="'+(y+3.5)+'" font-size="9" fill="#5d6b7a" text-anchor="end" font-family="sans-serif">'+d.toFixed(2)+'</text>');
+    }
+    // vertical gridlines + x labels
+    for (var a = AGE0; a <= AGE1; a++) {
+      var x = X(a);
+      p.push('<line x1="'+x+'" y1="'+M.t+'" x2="'+x+'" y2="'+(M.t+PH)+'" stroke="#ffffff" stroke-width="1" opacity="0.6"/>');
+      p.push('<text x="'+x+'" y="'+(M.t+PH+13)+'" font-size="9" fill="#5d6b7a" text-anchor="middle" font-family="sans-serif">'+a+'</text>');
+    }
+
+    // band labels
+    p.push('<text x="'+(M.l+PW-4)+'" y="'+(Y(-1.4))+'" font-size="8" fill="#3f7a44" text-anchor="end" font-family="sans-serif">LOW</text>');
+    p.push('<text x="'+(M.l+PW-4)+'" y="'+(Y(-4.4))+'" font-size="8" fill="#9a6b12" text-anchor="end" font-family="sans-serif">MODERATE</text>');
+    p.push('<text x="'+(M.l+PW-4)+'" y="'+(Y(-7.0))+'" font-size="8" fill="#a8342e" text-anchor="end" font-family="sans-serif">HIGH MYOPIA</text>');
+
+    // axis titles
+    p.push('<text x="'+(M.l+PW/2)+'" y="'+(H-3)+'" font-size="9" fill="#46535f" text-anchor="middle" font-family="sans-serif">Age (years)</text>');
+    p.push('<text transform="translate(11,'+(M.t+PH/2)+') rotate(-90)" font-size="9" fill="#46535f" text-anchor="middle" font-family="sans-serif">Spherical equivalent (D)</text>');
+
+    // reference line
+    if (state.showRef && !state.blank) {
+      var on = Number(state.refOnset), rate = Number(state.refRate);
+      if (!isNaN(on) && !isNaN(rate)) {
+        var pts = [];
+        for (var t = on; t <= AGE1; t += 0.5) {
+          var v = -0.5 + rate * (t - on);
+          if (v < D_MAX) break;
+          pts.push(X(t) + ',' + Y(v));
+        }
+        if (pts.length > 1) {
+          p.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-dasharray="5 3"/>');
+        }
+      }
+    }
+
+    // plotted eyes
+    if (!state.blank) {
+      var rows = state.visits
+        .map(function (v) { return { age: ageAt(state.dob, v.date), v: v }; })
+        .filter(function (r) { return r.age !== null && r.age >= AGE0 - 1 && r.age <= AGE1 + 1; })
+        .sort(function (a, b) { return a.age - b.age; });
+
+      [['r', '#1f6feb'], ['l', '#c2410c']].forEach(function (eye) {
+        var side = eye[0], col = eye[1], pts = [];
+        rows.forEach(function (r) {
+          var val = se(r.v[side + 'sph'], r.v[side + 'cyl']);
+          if (r.v[side + 'sph'] === '' || r.v[side + 'sph'] === null || r.v[side + 'sph'] === undefined) return;
+          pts.push({ x: X(r.age), y: Y(val) });
+        });
+        if (pts.length > 1) {
+          p.push('<polyline points="'+pts.map(function(q){return q.x+','+q.y;}).join(' ')+
+                 '" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+        }
+        pts.forEach(function (q) {
+          p.push('<circle cx="'+q.x+'" cy="'+q.y+'" r="3.2" fill="#fff" stroke="'+col+'" stroke-width="2"/>');
+        });
+      });
+    }
+
+    // frame
+    p.push('<rect x="'+M.l+'" y="'+M.t+'" width="'+PW+'" height="'+PH+'" fill="none" stroke="#16202b" stroke-width="1.2"/>');
+    // set from H so the viewBox can never drift from the geometry constants
+    $('svg').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    $('svg').innerHTML = p.join('');
+  }
+
+  var PRINT_ROWS = 6;   // fixed row count keeps the card's height deterministic
+
+  function drawTable() {
+    var rows = state.blank ? [] : state.visits.slice().sort(function (a, b) {
+      return (a.date || '').localeCompare(b.date || '');
+    });
+    // The chart still plots every visit; the table shows the most recent ones.
+    if (rows.length > PRINT_ROWS) rows = rows.slice(rows.length - PRINT_ROWS);
+    var html = '';
+    rows.forEach(function (v) {
+      var a = ageAt(state.dob, v.date);
+      html += '<tr>' +
+        '<td>' + esc(fmtDate(v.date)) + '</td>' +
+        '<td>' + (a === null ? '' : a.toFixed(1)) + '</td>' +
+        '<td>' + esc(fmtD(v.rsph)) + (v.rcyl !== '' && v.rcyl != null ? ' / ' + esc(fmtD(v.rcyl)) : '') + '</td>' +
+        '<td>' + esc(fmtD(v.lsph)) + (v.lcyl !== '' && v.lcyl != null ? ' / ' + esc(fmtD(v.lcyl)) : '') + '</td>' +
+        '<td>' + esc(v.ral || '') + '</td>' +
+        '<td>' + esc(v.lal || '') + '</td>' +
+      '</tr>';
+    });
+    // Always exactly PRINT_ROWS rows: blanks to write future visits into by hand,
+    // and a hard cap so a long history can't silently push the card onto page 2.
+    for (var i = rows.length; i < PRINT_ROWS; i++) {
+      html += '<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    }
+    $('tbody').innerHTML = html;
+  }
+
+  function drawVisitList() {
+    var el = $('visitList');
+    if (!state.visits.length) { el.innerHTML = '<div class="empty">No visits added yet.</div>'; return; }
+    var html = '';
+    state.visits.slice().sort(function (a, b) { return (a.date||'').localeCompare(b.date||''); })
+      .forEach(function (v) {
+        var a = ageAt(state.dob, v.date);
+        html += '<div class="visit"><span><b>' + esc(fmtDate(v.date)) + '</b>' +
+          (a !== null ? ' · age ' + a.toFixed(1) : '') +
+          ' · R ' + esc(fmtD(se(v.rsph, v.rcyl))) + ' · L ' + esc(fmtD(se(v.lsph, v.lcyl))) +
+          '</span><button data-id="' + v.id + '">remove</button></div>';
+      });
+    el.innerHTML = html;
+    Array.prototype.forEach.call(el.querySelectorAll('button'), function (b) {
+      b.onclick = function () {
+        state.visits = state.visits.filter(function (v) { return String(v.id) !== b.dataset.id; });
+        save(); render();
+      };
+    });
+  }
+
+  function render() {
+    $('oName').textContent = state.name || ' ';
+    $('oDob').textContent  = fmtDate(state.dob) || ' ';
+    $('oFile').textContent = state.file || ' ';
+    drawChart(); drawTable(); drawVisitList(); fitCard();
+  }
+
+  // ---- phone preview -------------------------------------------------------
+  // The card is a fixed 148mm (~559px) so the preview matches the print output
+  // exactly. On a phone that overflows, so scale it to the available width.
+  // zoom, not transform: zoom reflows, leaving no dead space beneath the card.
+  function fitCard() {
+    var frame = $('cardframe'), card = $('card');
+    if (!frame || !card) return;
+    card.style.zoom = '';
+    var avail = frame.clientWidth;
+    var natural = card.offsetWidth || 559;
+    card.style.zoom = avail < natural ? (avail / natural).toFixed(4) : '';
+  }
+  window.addEventListener('resize', fitCard);
+  window.addEventListener('orientationchange', fitCard);
+
+  // ---- wiring ------------------------------------------------------------
+  ['pname','pdob','pfile'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      state.name = $('pname').value; state.dob = $('pdob').value; state.file = $('pfile').value;
+      $('linkName').placeholder = guessDisplayName(state.name);
+      state.blank = false; save(); render();
+    });
+  });
+
+  $('linkName').addEventListener('input', function () {
+    state.linkName = this.value; save();
+  });
+
+  $('showRef').addEventListener('change', function () { state.showRef = this.checked; save(); render(); });
+  ['refOnset','refRate'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      state.refOnset = $('refOnset').value; state.refRate = $('refRate').value; save(); render();
+    });
+  });
+
+  $('addVisit').addEventListener('click', function () {
+    var d = $('vdate').value;
+    if (!d) { alert('Please enter the visit date.'); return; }
+    if ($('rsph').value === '' && $('lsph').value === '') {
+      alert('Enter at least one sphere value.'); return;
+    }
+    state.visits.push({
+      id: state.visits.length ? Math.max.apply(null, state.visits.map(function(v){return v.id;})) + 1 : 1,
+      date: d,
+      rsph: $('rsph').value, rcyl: $('rcyl').value,
+      lsph: $('lsph').value, lcyl: $('lcyl').value,
+      ral:  $('ral').value,  lal:  $('lal').value
+    });
+    state.blank = false;
+    ['rsph','rcyl','lsph','lcyl','ral','lal'].forEach(function (id) { $(id).value = ''; });
+    save(); render();
+  });
+
+  $('blankBtn').addEventListener('click', function () {
+    state.blank = !state.blank;
+    this.textContent = state.blank ? 'Show data' : 'Blank chart';
+    render();
+  });
+
+  function newPatient() {
+    // Keep the hosting URL and the reference band — those are clinic settings,
+    // not patient data, and retyping them for every child is a waste of time.
+    state = {
+      name:'', dob:'', file:'', visits:[], blank:false, linkName:'',
+      showRef: state.showRef, refOnset: state.refOnset, refRate: state.refRate,
+      baseUrl: state.baseUrl
+    };
+    ['pname','pdob','pfile','linkName','vdate','rsph','rcyl','lsph','lcyl','ral','lal'].forEach(function (id) {
+      $(id).value = '';
+    });
+    $('linkOut').textContent = '';
+    hideResume();
+    save(); render();
+  }
+
+  $('clearBtn').addEventListener('click', function () {
+    if (!confirm('Clear this patient and all their visits?')) return;
+    newPatient();
+  });
+
+  // ---- shared-device guard -------------------------------------------------
+  // The counter PC gets used by whoever is free, so reopening this tool must
+  // never quietly present the previous child's name and prescription as if it
+  // were the current one.
+  function hideResume() { $('resumeBar').classList.remove('on'); }
+
+  $('resumeNew').addEventListener('click', newPatient);
+  document.querySelector('.panel').addEventListener('input', hideResume);
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  // ---- parent link ---------------------------------------------------------
+  // Visit data is encoded into the URL fragment, so it never reaches a server.
+  // No backend, no database, nothing to breach.
+  function b64url(str) {
+    var utf8 = unescape(encodeURIComponent(str));
+    return btoa(utf8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  // Best-effort given name for the parent-facing link. Naming conventions here
+  // vary a lot — Malay given names are often two words ("Nur Aisyah"), Chinese
+  // names lead with the surname — so this is only a default. The "Name to show
+  // the parent" field always wins, because staff know what the child is called.
+  function guessDisplayName(full) {
+    var n = (full || '').trim();
+    if (!n) return 'Your child';
+    n = n.replace(/\s+(bin|binti|bt|bte|a\/l|a\/p|s\/o|d\/o)\b[\s\S]*$/i, '');
+    return n.split(/\s+/).slice(0, 2).join(' ') || 'Your child';
+  }
+
+  function buildLink() {
+    var base = ($('baseUrl').value || '').trim().replace(/[#?].*$/, '').replace(/\/+$/, '');
+    if (!base) { alert('Enter the address where the eye-check page is hosted.'); return null; }
+    if (!state.dob) { alert('Enter the date of birth first — the chart is plotted against age.'); return null; }
+
+    var visits = state.visits.map(function (v) {
+      var age = ageAt(state.dob, v.date);
+      if (age === null) return null;
+      var hasR = v.rsph !== '' && v.rsph != null;
+      var hasL = v.lsph !== '' && v.lsph != null;
+      return {
+        d: fmtDate(v.date),
+        age: Math.round(age * 100) / 100,
+        r: hasR ? Math.round(se(v.rsph, v.rcyl) * 100) / 100 : null,
+        l: hasL ? Math.round(se(v.lsph, v.lcyl) * 100) / 100 : null
+      };
+    }).filter(Boolean);
+
+    if (!visits.length) { alert('Add at least one visit before generating a link.'); return null; }
+
+    // Given name only — no full name, no IC, no date of birth in the link.
+    var display = ($('linkName').value || '').trim() || guessDisplayName(state.name);
+    return base + '/#c=' + b64url(JSON.stringify({ name: display, visits: visits }));
+  }
+
+  $('linkBtn').addEventListener('click', function () {
+    var url = buildLink();
+    if (!url) return;
+    var done = function (msg) { $('linkOut').textContent = msg + ' — ' + url; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(
+        function () { done('Copied'); },
+        function () { done('Copy this'); }
+      );
+    } else {
+      done('Copy this');
+    }
+  });
+
+  $('baseUrl').addEventListener('input', function () {
+    state.baseUrl = this.value; save();
+  });
+
+  // ---- boot --------------------------------------------------------------
+  load();
+  $('pname').value = state.name || '';
+  $('pdob').value = state.dob || '';
+  $('pfile').value = state.file || '';
+  $('showRef').checked = !!state.showRef;
+  $('refOnset').value = state.refOnset;
+  $('refRate').value = state.refRate;
+  $('baseUrl').value = state.baseUrl || '';
+  $('linkName').value = state.linkName || '';
+  $('linkName').placeholder = guessDisplayName(state.name);
+  state.blank = false;
+  if (state.name || state.visits.length) {
+    $('resumeName').textContent = state.name
+      ? state.name + ' · ' + state.visits.length + (state.visits.length === 1 ? ' visit' : ' visits')
+      : state.visits.length + ' unsaved visit(s)';
+    $('resumeBar').classList.add('on');
+  }
+  render();
+})();
+</script>
+</body>
+</html>

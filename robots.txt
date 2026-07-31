@@ -1,0 +1,8 @@
+# robots.txt is only honoured at a domain root. While this site is served from
+# minisanta.github.io/proview-eyecheck/ this file is ignored — crawlers read
+# minisanta.github.io/robots.txt instead. /staff/ is kept out of search by the
+# noindex meta tag inside that page, which works at any path. This file starts
+# applying once the site moves to check.provieweyecare.com.
+User-agent: *
+Allow: /$
+Disallow: /staff/
