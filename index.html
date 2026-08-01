@@ -5,57 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eye Check — Proview Eyecare, Sri Permaisuri</title>
 <meta name="description" content="A 2-minute check for parents: is your child at risk of fast-progressing short-sightedness? Free, no sign-up. Proview Eyecare, Bandar Sri Permaisuri.">
-<meta name="theme-color" content="#0C1211">
+<meta name="theme-color" content="#FAF7F4">
+<!-- Set before first paint so a returning dark-mode user sees no flash. -->
+<script>(function(){try{var t=localStorage.getItem('proview.theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <meta property="og:title" content="Is your child's eyesight getting worse each year?">
 <meta property="og:description" content="A 2-minute check for parents in Sri Permaisuri. Free, no sign-up needed.">
 <meta property="og:type" content="website">
 <style>
 /* ============================================================
-   Tokens — palette derived from the duochrome refraction test
-   (the red/green panel), neutrals biased green like an exam room.
-   Note: there is deliberately no positive/"all clear" green state.
+   60-30-10, built on the Proview marks.
+     60  warm neutral ground + white surfaces
+     30  deep navy — all type and structure (the blue, working
+         structurally rather than competing with the orange)
+     10  burnt orange — CTAs, figures, active states, "act" verdicts
+   Light is the default; dark is opt-in via the toggle only.
+   There is still no positive/"all clear" state: the calmest verdict
+   gets plain neutral treatment, never a reassuring colour.
    ============================================================ */
 :root {
-  --ground:#F1F5F4; --panel:#FFFFFF; --panel-2:#F7FAF9;
-  --ink:#101917; --ink-2:#465551; --ink-3:#7A8A86;
-  --line:#DBE4E1; --line-2:#C6D3CF;
-  --accent:#17765C; --accent-ink:#FFFFFF; --accent-soft:#E1EFEA;
-  --flag:#B23A32; --flag-soft:#FAE8E6;
-  --watch:#93670F; --watch-soft:#FAF0D9;
-  --shadow:0 1px 2px rgba(16,25,23,.06), 0 8px 24px -12px rgba(16,25,23,.18);
-  --optotype:#101917; --optowhite:#FFFFFF;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground:#0B1110; --panel:#141D1B; --panel-2:#101817;
-    --ink:#E9F2EF; --ink-2:#A2B2AD; --ink-3:#73837E;
-    --line:#23312E; --line-2:#2F403C;
-    --accent:#3EBD94; --accent-ink:#06201A; --accent-soft:#12302A;
-    --flag:#E9796D; --flag-soft:#331A18;
-    --watch:#D8A340; --watch-soft:#2D2312;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
-    --optotype:#E9F2EF; --optowhite:#141D1B;
-  }
-}
-:root[data-theme="light"] {
-  --ground:#F1F5F4; --panel:#FFFFFF; --panel-2:#F7FAF9;
-  --ink:#101917; --ink-2:#465551; --ink-3:#7A8A86;
-  --line:#DBE4E1; --line-2:#C6D3CF;
-  --accent:#17765C; --accent-ink:#FFFFFF; --accent-soft:#E1EFEA;
-  --flag:#B23A32; --flag-soft:#FAE8E6;
-  --watch:#93670F; --watch-soft:#FAF0D9;
-  --shadow:0 1px 2px rgba(16,25,23,.06), 0 8px 24px -12px rgba(16,25,23,.18);
-  --optotype:#101917; --optowhite:#FFFFFF;
+  --ground:#FAF7F4; --panel:#FFFFFF; --panel-2:#F4F0EB;
+  --ink:#16273A; --ink-2:#4C5D6E; --ink-3:#7F8D9A;
+  --line:#E6DED6; --line-2:#D8CDC2;
+
+  --accent:#B4551F;        /* fills, rules, marks */
+  --accent-text:#A44A18;   /* accent as type — darker so it passes on tints */
+  --accent-ink:#FFFFFF;    /* label on an accent fill */
+  --accent-soft:#FBEEE4;
+
+  /* "worth booking" reuses the brand orange — brand and urgency both say act */
+  --watch:#B4551F; --watch-soft:#FBEEE4;
+  --flag:#9E2B21;  --flag-soft:#FAE9E6;
+
+  --chart-r:#2C5F8A; --chart-l:#B4551F;
+  --shadow:0 1px 2px rgba(22,39,58,.05), 0 10px 28px -14px rgba(22,39,58,.20);
+
+  /* Optotypes are clinical: always black on white, never themed. */
+  --optotype:#111111; --optowhite:#FFFFFF;
 }
 :root[data-theme="dark"] {
-  --ground:#0B1110; --panel:#141D1B; --panel-2:#101817;
-  --ink:#E9F2EF; --ink-2:#A2B2AD; --ink-3:#73837E;
-  --line:#23312E; --line-2:#2F403C;
-  --accent:#3EBD94; --accent-ink:#06201A; --accent-soft:#12302A;
-  --flag:#E9796D; --flag-soft:#331A18;
-  --watch:#D8A340; --watch-soft:#2D2312;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
-  --optotype:#E9F2EF; --optowhite:#141D1B;
+  --ground:#12171C; --panel:#1A2026; --panel-2:#151B20;
+  --ink:#F0EAE3; --ink-2:#A9B5BF; --ink-3:#78848E;
+  --line:#28313A; --line-2:#35404A;
+
+  --accent:#E28C5E; --accent-text:#E28C5E; --accent-ink:#1A1206; --accent-soft:#2C1D13;
+  --watch:#E28C5E; --watch-soft:#2C1D13;
+  --flag:#E9796A;  --flag-soft:#331B18;
+
+  --chart-r:#6FA8CF; --chart-l:#E28C5E;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 28px -14px rgba(0,0,0,.75);
+  --optotype:#111111; --optowhite:#FFFFFF;
 }
 
 /* ============================================================ Base */
@@ -76,7 +74,7 @@ h1 { font-size:clamp(1.65rem, 6vw, 2.3rem); }
 h2 { font-size:clamp(1.25rem, 4.5vw, 1.55rem); }
 h3 { font-size:1.02rem; letter-spacing:-0.012em; }
 p { margin:0; }
-a { color:var(--accent); }
+a { color:var(--accent-text); }
 
 .eyebrow {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -97,10 +95,18 @@ a { color:var(--accent); }
   display:flex; align-items:center; gap:12px;
   padding:12px 18px; max-width:560px; margin:0 auto;
 }
-.mark { display:flex; align-items:center; gap:9px; flex:1; min-width:0; }
-.mark svg { flex:none; }
-.mark .name { font-weight:800; font-size:.95rem; letter-spacing:-.02em; line-height:1.1; }
-.mark .loc { font-size:.66rem; color:var(--ink-3); letter-spacing:.04em; text-transform:uppercase; }
+.mark { flex:1; min-width:0; }
+/* Weight contrast inside a single word does the work an icon was doing. */
+.wordmark {
+  font-size:1.02rem; line-height:1; color:var(--ink);
+  letter-spacing:.16em; font-weight:400; white-space:nowrap;
+}
+.wordmark b { font-weight:800; letter-spacing:.13em; }
+.mark .loc {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size:.6rem; color:var(--ink-3); letter-spacing:.09em;
+  text-transform:uppercase; margin-top:5px;
+}
 .iconbtn {
   flex:none; width:34px; height:34px; display:grid; place-items:center;
   background:transparent; border:1px solid var(--line); border-radius:8px;
@@ -125,7 +131,7 @@ a { color:var(--accent); }
 }
 .stat { flex:1; padding:12px 12px 13px; text-align:center; }
 .stat + .stat { border-left:1px solid var(--line); }
-.stat b { display:block; font-size:1.3rem; font-weight:800; letter-spacing:-.03em; color:var(--accent);
+.stat b { display:block; font-size:1.45rem; font-weight:800; letter-spacing:-.03em; color:var(--accent-text);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .stat span { font-size:.7rem; color:var(--ink-3); line-height:1.3; display:block; margin-top:2px; }
 .stat-note { font-size:.72rem; color:var(--ink-3); margin-top:8px; text-align:center; }
@@ -140,7 +146,7 @@ a { color:var(--accent); }
 .door:hover { border-color:var(--accent); transform:translateY(-1px); box-shadow:var(--shadow); }
 .door .glyph {
   flex:none; width:38px; height:38px; border-radius:9px; display:grid; place-items:center;
-  background:var(--accent-soft); color:var(--accent);
+  background:var(--accent-soft); color:var(--accent-text);
 }
 .door .body { flex:1; min-width:0; }
 .door .body h3 { margin-bottom:2px; }
@@ -206,7 +212,7 @@ a { color:var(--accent); }
 .verdict.book  { background:var(--watch-soft); border-color:var(--watch); }
 .verdict.soon  { background:var(--flag-soft); border-color:var(--flag); }
 .verdict .eyebrow { color:inherit; opacity:.75; }
-.verdict.book .eyebrow { color:var(--watch); opacity:1; }
+.verdict.book .eyebrow { color:var(--accent-text); opacity:1; }
 .verdict.soon .eyebrow { color:var(--flag); opacity:1; }
 .verdict h2 { margin:5px 0 8px; }
 .verdict p { font-size:.93rem; color:var(--ink-2); }
@@ -221,7 +227,7 @@ a { color:var(--accent); }
   letter-spacing:.06em; text-transform:uppercase; padding-top:2px;
   font-family: ui-monospace, Menlo, Consolas, monospace;
 }
-.driver .w.hi { color:var(--flag); } .driver .w.md { color:var(--watch); } .driver .w.lo { color:var(--ink-3); }
+.driver .w.hi { color:var(--flag); } .driver .w.md { color:var(--accent-text); } .driver .w.lo { color:var(--ink-3); }
 .driver .d b { display:block; font-size:.9rem; }
 .driver .d span { font-size:.81rem; color:var(--ink-2); }
 
@@ -251,20 +257,24 @@ a { color:var(--accent); }
 /* ============================================================ Screen tests */
 .testcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:16px; }
 .stage {
-  background:var(--optowhite); border:1px solid var(--line); border-radius:9px;
+  background:#FFFFFF; border:1px solid var(--line-2); border-radius:9px;
   padding:18px; margin:14px 0; display:grid; place-items:center; overflow-x:auto;
 }
+/* Optotypes stay black-on-white in both themes — a light-on-dark Amsler grid
+   or acuity line is not the test people are being asked to judge. */
+.stage .near-line { border-color:#E4E4E4; }
+.stage .near-line .n { color:#767676; }
 .stage svg { display:block; max-width:100%; height:auto; }
 .calibrate { margin:14px 0; }
 .cardsim { height:54px; border:2px dashed var(--accent); border-radius:7px; background:var(--accent-soft);
-  display:grid; place-items:center; font-size:.7rem; color:var(--accent); letter-spacing:.06em;
+  display:grid; place-items:center; font-size:.7rem; color:var(--accent-text); letter-spacing:.06em;
   text-transform:uppercase; font-weight:700; max-width:100%; }
 input[type=range] { width:100%; accent-color:var(--accent); margin-top:11px; }
 .near-line { display:flex; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px solid var(--line); }
 .near-line:last-child { border-bottom:0; }
 .near-line .n { flex:none; width:34px; font-size:.66rem; color:var(--ink-3); font-weight:700;
   font-family: ui-monospace, Menlo, Consolas, monospace; }
-.near-line .t { font-family: Georgia, "Times New Roman", Times, serif; color:var(--optotype); line-height:1.35; }
+.near-line .t { font-family: Georgia, "Times New Roman", Times, serif; color:#111111; line-height:1.35; }
 
 /* ============================================================ Chart viewer */
 .chartwrap { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
@@ -291,14 +301,8 @@ table.visits td { padding:6px 8px; border-bottom:1px solid var(--line);
 
 <header class="topbar">
   <div class="mark">
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <path d="M2 13s4.2-6.5 11-6.5S24 13 24 13s-4.2 6.5-11 6.5S2 13 2 13Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-      <circle cx="13" cy="13" r="3.4" fill="currentColor"/>
-    </svg>
-    <div style="min-width:0">
-      <div class="name">Proview Eyecare</div>
-      <div class="loc">Bandar Sri Permaisuri</div>
-    </div>
+    <div class="wordmark"><b>PROVIEW</b>EYECARE</div>
+    <div class="loc">Bandar Sri Permaisuri · since 2007</div>
   </div>
   <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -542,13 +546,12 @@ table.visits td { padding:6px 8px; border-bottom:1px solid var(--line);
   };
 
   /* ---------------- theme ---------------- */
+  // Light is the default regardless of OS preference; dark is opt-in and sticky.
   var themeBtn = $('#themeBtn');
   themeBtn.addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme');
-    if (!cur) {
-      cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('proview.theme', next); } catch (e) {}
   });
 
   /* ---------------- routing ---------------- */
@@ -943,9 +946,11 @@ table.visits td { padding:6px 8px; border-bottom:1px solid var(--line);
     }
 
     var pw = CH.W - CH.m.l - CH.m.r, ph = CH.H - CH.m.t - CH.m.b, p = [];
-    p.push('<rect x="' + CH.m.l + '" y="' + cy(-3) + '" width="' + pw + '" height="' + (cy(0) - cy(-3)) + '" fill="#dcefdc" opacity=".55"/>');
-    p.push('<rect x="' + CH.m.l + '" y="' + cy(-6) + '" width="' + pw + '" height="' + (cy(-3) - cy(-6)) + '" fill="#fdf0d5" opacity=".55"/>');
-    p.push('<rect x="' + CH.m.l + '" y="' + cy(-8) + '" width="' + pw + '" height="' + (cy(-6) - cy(-8)) + '" fill="#fbdcda" opacity=".55"/>');
+    // One-hue escalation instead of green/amber/red — fewer colours, and no
+    // green, which would read as an all-clear this page never gives.
+    p.push('<rect x="' + CH.m.l + '" y="' + cy(-3) + '" width="' + pw + '" height="' + (cy(0) - cy(-3)) + '" fill="var(--panel-2)"/>');
+    p.push('<rect x="' + CH.m.l + '" y="' + cy(-6) + '" width="' + pw + '" height="' + (cy(-3) - cy(-6)) + '" fill="var(--accent-soft)"/>');
+    p.push('<rect x="' + CH.m.l + '" y="' + cy(-8) + '" width="' + pw + '" height="' + (cy(-6) - cy(-8)) + '" fill="var(--flag-soft)"/>');
 
     for (var d = 0; d >= -8; d--) {
       p.push('<line x1="' + CH.m.l + '" y1="' + cy(d) + '" x2="' + (CH.m.l + pw) + '" y2="' + cy(d) + '" stroke="var(--line)" stroke-width="1"/>');
@@ -956,7 +961,7 @@ table.visits td { padding:6px 8px; border-bottom:1px solid var(--line);
       p.push('<text x="' + cx(a) + '" y="' + (CH.m.t + ph + 15) + '" font-size="10" fill="var(--ink-3)" text-anchor="middle" font-family="monospace">' + a + '</text>');
     }
 
-    [['r', '#1f6feb'], ['l', '#c2410c']].forEach(function (eye) {
+    [['r', 'var(--chart-r)'], ['l', 'var(--chart-l)']].forEach(function (eye) {
       var pts = data.visits.filter(function (v) { return v[eye[0]] != null && v.age != null; })
         .sort(function (x, y) { return x.age - y.age; })
         .map(function (v) { return { x:cx(v.age), y:cy(v[eye[0]]) }; });
@@ -981,7 +986,7 @@ table.visits td { padding:6px 8px; border-bottom:1px solid var(--line);
       '<h1 style="margin-top:6px">' + esc(data.name || 'Your child') + '</h1>' +
       '<p class="lede" style="font-size:.94rem">Each dot is a measurement we took. The line climbing upward means the prescription is increasing — flatter is better.</p>' +
       '<div class="chartwrap"><svg viewBox="0 0 ' + CH.W + ' ' + CH.H + '" role="img" aria-label="Prescription plotted against age">' + p.join('') + '</svg>' +
-      '<div class="chartlegend"><span><i style="background:#1f6feb"></i>Right eye</span><span><i style="background:#c2410c"></i>Left eye</span></div>' +
+      '<div class="chartlegend"><span><i style="background:var(--chart-r)"></i>Right eye</span><span><i style="background:var(--chart-l)"></i>Left eye</span></div>' +
       '<div class="tblwrap"><table class="visits"><thead><tr><th>Date</th><th>Age</th><th>Right</th><th>Left</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
       '<div class="cta"><h3>Time for the next measurement?</h3><p>We re-measure every six months. That’s often enough to see the trend, and early enough to act on it.</p>' +
       '<a class="wa" href="' + waLink('Hi Proview, I’d like to book the next check for ' + (data.name || 'my child') + '.') + '">Book on WhatsApp</a></div>' +
