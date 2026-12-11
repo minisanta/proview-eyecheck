@@ -1,0 +1,6 @@
+
+# Secrets: never commit (keep .env.example as the template)
+.env
+.env.*
+!.env.example
+*.pem
