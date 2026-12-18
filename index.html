@@ -238,10 +238,9 @@ table.visits td{padding:6px 8px;border-bottom:1px solid var(--hairline);font-fam
      Production wiring the design prototype doesn't cover.
      ========================================================== */
   var WA_NUMBER = '60182373233';
-  var ADDRESS   = '18 Jalan Sri Permaisuri 9, Bandar Sri Permaisuri, 56000 Kuala Lumpur';
-  // ADDRESS: pre-move, matching the Google listing. After the move this becomes
-  // "Tingkat 1, 18 Jalan Sri Permaisuri 9, ..." and the result card should
-  // mention the staircase again.
+  var ADDRESS   = 'Jalan Sri Permaisuri 9, Bandar Sri Permaisuri, 56000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur';
+  // ADDRESS: exactly as the Google Business Profile shows it (seo/tracking.md). The floor is
+  // told separately ("upstairs, 1st floor"), not added to the address string.
 
   // Channel attribution: ?s=<code> is echoed into the WhatsApp pre-fill so staff
   // can read the source out of the chat. No cookie, no pixel, no network call.
@@ -628,7 +627,7 @@ table.visits td{padding:6px 8px;border-bottom:1px solid var(--hairline);font-fam
       '</div>' +
       '<div class="card emph" style="margin-top:16px">' +
         '<h3 style="font-size:1.06rem;font-weight:800;letter-spacing:-.022em">Bring this with you</h3>' +
-        '<p style="margin-top:6px;font-size:.86rem;line-height:1.5;color:var(--ink-2)">Screenshot this page and show it at your appointment — it saves going through the history again. We’re on Jalan Sri Permaisuri 9, next to the shoplots.</p>' +
+        '<p style="margin-top:6px;font-size:.86rem;line-height:1.5;color:var(--ink-2)">Screenshot this page and show it at your appointment — it saves going through the history again. We’re upstairs, on the 1st floor, Jalan Sri Permaisuri 9.</p>' +
         '<div style="margin-top:13px">' + waBtn(
           'Hi Proview, I did the online myopia check for my child (age ' + (a.age || '?') + ') and would like to book an eye examination.' +
           '\nResult: ' + tier.eyebrow.toLowerCase() + '.', 'Book on WhatsApp') + '</div>' +
